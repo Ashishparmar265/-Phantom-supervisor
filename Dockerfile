@@ -16,5 +16,11 @@ RUN apt-get update && apt-get install -y \
 
 WORKDIR /app
 
+# Copy the source code to the container
+COPY . /app
+
+# Compile the interceptor
+RUN g++ -o interceptor interceptor.cpp -pthread
+
 # Run the interceptor so it listens on port 9000
 CMD ["./interceptor"]
